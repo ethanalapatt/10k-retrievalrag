@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=45", "wheel", "setuptools_scm"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,12 +7,13 @@ name = "ai-research-copilot"
 version = "1.0.0"
 description = "A lightweight RAG system for SEC filings and research papers"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-    {name = "AI Research Copilot Team", email = "contact@airesearchcopilot.com"}
+    {name = "Ethan Alapatt"}
 ]
 maintainers = [
-    {name = "AI Research Copilot Team", email = "contact@airesearchcopilot.com"}
+    {name = "Ethan Alapatt"}
 ]
 keywords = [
     "rag", "retrieval-augmented-generation", "sec-filings", "ai", 
@@ -26,21 +27,18 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Office/Business :: Financial",
     "Topic :: Text Processing :: Linguistic",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Operating System :: OS Independent",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
-    "streamlit>=1.28.0",
+    "streamlit>=1.50.0",
     "openai>=1.12.0",
     "python-dotenv>=1.0.0",
-    "PyMuPDF>=1.23.0",
+    "PyMuPDF>=1.24.3",
     "faiss-cpu>=1.7.4",
     "numpy>=1.24.0",
     "tiktoken>=0.5.0",
@@ -71,14 +69,17 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/ai-research-copilot"
-Documentation = "https://github.com/yourusername/ai-research-copilot#readme"
-Repository = "https://github.com/yourusername/ai-research-copilot.git"
-Issues = "https://github.com/yourusername/ai-research-copilot/issues"
-Changelog = "https://github.com/yourusername/ai-research-copilot/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/ethanalapatt/10k-retrievalrag"
+Documentation = "https://github.com/ethanalapatt/10k-retrievalrag#readme"
+Repository = "https://github.com/ethanalapatt/10k-retrievalrag.git"
+Issues = "https://github.com/ethanalapatt/10k-retrievalrag/issues"
+Changelog = "https://github.com/ethanalapatt/10k-retrievalrag/blob/main/CHANGELOG.md"
 
 [project.scripts]
-ai-research-copilot = "app:main"
+ai-research-copilot = "app:launch"
+
+[tool.setuptools]
+py-modules = ["app"]
 
 [tool.setuptools.packages.find]
 where = ["."]
@@ -90,7 +91,7 @@ include = ["src*"]
 # Black configuration
 [tool.black]
 line-length = 100
-target-version = ['py39']
+target-version = ['py311']
 include = '\.pyi?$'
 extend-exclude = '''
 /(
@@ -119,7 +120,7 @@ ensure_newline_before_comments = true
 
 # mypy configuration
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -138,7 +139,7 @@ show_error_codes = true
 module = [
     "streamlit.*",
     "faiss.*",
-    "fitz.*",
+    "pymupdf.*",
     "tiktoken.*",
 ]
 ignore_missing_imports = true

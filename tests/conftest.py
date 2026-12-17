@@ -126,3 +126,12 @@ def test_env():
             os.environ.pop(key, None)
         else:
             os.environ[key] = value
+
+
+@pytest.fixture(autouse=True)
+def isolated_data_directory(tmp_path, monkeypatch):
+    from src.config import config
+
+    monkeypatch.setattr(config, "vector_db_path", str(tmp_path / "vector_db"))
+    monkeypatch.setattr(config, "processed_dir", str(tmp_path / "processed"))
+    monkeypatch.setattr(config, "uploads_dir", str(tmp_path / "uploads"))

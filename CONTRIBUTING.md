@@ -44,8 +44,8 @@ Thank you for your interest in contributing to the AI Research Copilot! This doc
 
 ```bash
 # Clone your fork
-git clone https://github.com/yourusername/ai-research-copilot.git
-cd ai-research-copilot
+git clone https://github.com/ethanalapatt/10k-retrievalrag.git
+cd 10k-retrievalrag
 
 # Create virtual environment
 python -m venv venv

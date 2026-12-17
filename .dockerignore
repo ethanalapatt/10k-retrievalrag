@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+.streamlit/secrets.toml
+data/
+.venv/
+venv/
+**/__pycache__/
+.pytest_cache/
