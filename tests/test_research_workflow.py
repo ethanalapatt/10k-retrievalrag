@@ -102,7 +102,7 @@ def test_long_passage_stays_within_token_budget_without_losing_text():
 
 def test_app_loads_and_navigates_without_an_api_key(monkeypatch):
     monkeypatch.setattr(config, "openai_api_key", "")
-    app = AppTest.from_file("app.py").run()
+    app = AppTest.from_file(Path(__file__).resolve().parents[1] / "app.py").run()
 
     assert not app.exception
     assert any("OPENAI_API_KEY" in element.value for element in app.info)

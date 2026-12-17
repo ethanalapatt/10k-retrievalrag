@@ -1,6 +1,7 @@
 """Streamlit workspace for asking questions about SEC filings and research PDFs."""
 
 import logging
+import re
 import sys
 
 import pymupdf
@@ -126,7 +127,9 @@ def research_workspace(documents):
         with st.chat_message("user"):
             st.text(exchange["question"])
         with st.chat_message("assistant"):
-            st.markdown(exchange["answer"])
+            # Streamlit also uses dollar signs to delimit inline math.
+            answer = re.sub(r"(?<!\\)\$(?=\s*\d)", r"\\$", exchange["answer"])
+            st.markdown(answer)
             show_sources(exchange["sources"])
 
     quick_question = None
@@ -170,8 +173,8 @@ def document_library(documents):
         st.subheader("Index a PDF")
         st.caption("Use a PDF with selectable text. Maximum upload size is 50 MB.")
         upload_key = st.session_state.get("upload_key", 0)
+        uploaded = st.file_uploader("PDF file", type=["pdf"], key=f"pdf-{upload_key}")
         with st.form(f"document-upload-{upload_key}"):
-            uploaded = st.file_uploader("PDF file", type=["pdf"])
             kind = st.selectbox("Document type", DOCUMENT_TYPES)
             ticker_col, year_col = st.columns(2)
             with ticker_col:
@@ -179,7 +182,9 @@ def document_library(documents):
             with year_col:
                 year = st.text_input("Fiscal year (optional)", placeholder="2025", max_chars=4)
             submitted = st.form_submit_button(
-                "Index document", type="primary", disabled=not config.openai_api_key
+                "Index document",
+                type="primary",
+                disabled=uploaded is None or not config.openai_api_key,
             )
 
         if submitted:
