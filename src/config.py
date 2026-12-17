@@ -1,45 +1,34 @@
-"""Configuration management for the AI Research Copilot."""
+"""Environment settings for AI Research Copilot."""
 
 import os
-from dataclasses import dataclass
-from typing import Optional
+from dataclasses import dataclass, field
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
+
 @dataclass
 class Config:
-    """Application configuration."""
-    
-    # API Keys
-    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
-    
-    # Model Configuration
-    embedding_model: str = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
-    llm_model: str = os.getenv("LLM_MODEL", "gpt-4o-mini")
-    
-    # Chunking Configuration
-    chunk_size: int = int(os.getenv("CHUNK_SIZE", "1000"))
-    chunk_overlap: int = int(os.getenv("CHUNK_OVERLAP", "200"))
-    
-    # Vector Store Configuration
-    vector_db_path: str = os.getenv("VECTOR_DB_PATH", "data/vector_db")
-    top_k: int = int(os.getenv("TOP_K", "5"))
-    
-    # File Paths
-    uploads_dir: str = os.getenv("UPLOADS_DIR", "data/uploads")
-    processed_dir: str = os.getenv("PROCESSED_DIR", "data/processed")
-    
-    # Validation
-    def __post_init__(self):
-        """Validate configuration after initialization."""
-        if not self.openai_api_key:
-            raise ValueError("OPENAI_API_KEY environment variable is required")
-        
-        # Create directories if they don't exist
-        os.makedirs(self.uploads_dir, exist_ok=True)
-        os.makedirs(self.processed_dir, exist_ok=True)
-        os.makedirs(self.vector_db_path, exist_ok=True)
+    openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", "").strip())
+    embedding_model: str = field(
+        default_factory=lambda: os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
+    )
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "gpt-4o-mini"))
+    chunk_size: int = field(default_factory=lambda: int(os.getenv("CHUNK_SIZE", "1000")))
+    chunk_overlap: int = field(default_factory=lambda: int(os.getenv("CHUNK_OVERLAP", "200")))
+    top_k: int = field(default_factory=lambda: int(os.getenv("TOP_K", "5")))
+    vector_db_path: str = field(
+        default_factory=lambda: os.getenv("VECTOR_DB_PATH", "data/vector_db")
+    )
+    uploads_dir: str = field(default_factory=lambda: os.getenv("UPLOADS_DIR", "data/uploads"))
+    processed_dir: str = field(default_factory=lambda: os.getenv("PROCESSED_DIR", "data/processed"))
 
-# Global config instance
+    def __post_init__(self):
+        if not 0 <= self.chunk_overlap < self.chunk_size <= 8191:
+            raise ValueError("Set 0 <= CHUNK_OVERLAP < CHUNK_SIZE <= 8191.")
+        if self.top_k < 1:
+            raise ValueError("TOP_K must be at least 1.")
+
+
 config = Config()
